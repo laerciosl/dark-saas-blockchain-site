@@ -5,6 +5,7 @@ import { FeaturesGridSection } from "../sections/FeaturesGrid";
 import { HeaderSection } from "../sections/Header";
 import { HeroSection } from "../sections/Hero";
 import { LatestPostSection } from "../sections/LatestPosts";
+import { TestimonialsSection } from "../sections/Testimonials";
 
 import { getCollection } from "astro:content";
 
@@ -21,4 +22,5 @@ const latestPosts = posts.sort((a, b) => {
   <FeaturesCardsSection />
   <FeaturesGridSection />
   <LatestPostSection latestPosts={latestPosts} />
+  <TestimonialsSection />
 </DefaultLayout>
