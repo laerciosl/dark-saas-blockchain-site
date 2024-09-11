@@ -1,5 +1,8 @@
 import type { CollectionEntry } from "astro:content";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { twMerge } from "tailwind-merge";
+
 import { Card } from "../components/Card";
 import { CutCornerButton } from "../components/CutCornerButton";
 import { Tag } from "../components/Tag";
@@ -9,6 +12,15 @@ export const LatestPostSection = (props: {
   latestPosts: CollectionEntry<"blog">[];
 }) => {
   const { latestPosts } = props;
+  const targetRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ["start end", "start center"],
+  });
+
+  const marginTop = useTransform(scrollYProgress, [0, 1], [0, 64]);
+
   return (
     <section className="py-60">
       <div className="container">
@@ -44,7 +56,13 @@ export const LatestPostSection = (props: {
               )
             )}
           </div>
-          <div className="hidden md:flex flex-col gap-8 mt-16">
+          <motion.div
+            className="hidden md:flex flex-col gap-8 mt-16"
+            style={{
+              marginTop,
+            }}
+            ref={targetRef}
+          >
             {latestPosts.map(
               ({ data: { category, title, description } }, postIndex) => (
                 <Card
@@ -65,7 +83,7 @@ export const LatestPostSection = (props: {
                 </Card>
               )
             )}
-          </div>
+          </motion.div>
         </div>
         <div className="flex justify-center mt-48 md:mt-32">
           <CutCornerButton>Read the Blog</CutCornerButton>
